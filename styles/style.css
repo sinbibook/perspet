@@ -178,6 +178,51 @@ header
 
 }
 
+/* ======================================================
+header 네이버·인스타그램 (homepage.socialLinks.blog / .instagram 있을 때만 노출)
+- 마크업 기본 display:none → header-footer-mapper.mapSocialLinks 가 값 있을 때만 보인다.
+- 버튼 박스·아이콘은 원본 그대로: 네이버 = fisterrapension.kr .btn_naver (N 로고 30px),
+  인스타 = thebestpoolvilla.co.kr .btn_insta (34px, top:14%).
+- 가로 위치: 원본은 % 값이라 좁은 PC 폭에서 YBS 와 겹친다(피스테라 1480px 이하 실측).
+  YBS 의 right(5% / 6% / 9%) 에 px 를 더해 [인스타][네이버] | YBS | 예약 순으로 붙인다.
+  (네이버 중심 = YBS 왼쪽 경계선 + 30px, 인스타 중심 = 네이버 + 50px)
+- 메뉴(hd_lnb)는 가운데 정렬이라 버튼이 생기면 오른쪽 끝 메뉴(RESERVE/TRAVEL)와 겹친다.
+  매퍼가 루트에 찍는 data-social="on" 일 때만 메뉴를 왼쪽으로 민다(더베스트 ≤1100px 처리와 같은 취지).
+  1481px 이상은 여유가 있어 그대로 두고, 그 아래는 TRAVEL 까지 5개 메뉴가 한 줄을 유지하는 만큼만 민다.
+=========================================================*/
+/*naver*/
+.header .btn_naver {position:absolute;right:calc(5% + 80px); top:0; width:100px;height:100px;text-align:center;display:flex;align-items: center; justify-content: center;font-size:12px;line-height:1;padding:0 0 0 0;color:#fff;letter-spacing:0;}
+.header .btn_naver span {display:block;padding-top:34px;color:#fff; font-size:12px;}
+.header .btn_naver .under{display:block;}
+/*insta*/
+.header .btn_insta {position:absolute;right:calc(5% + 130px); top:14%; width:100px;height:100px;text-align:center;display:flex;align-items: center; justify-content: center;font-size:12px;line-height:1;padding:0 0 0 0;color:#fff;letter-spacing:0;z-index:90;}
+.header .btn_insta span{display:block;padding-top:34px;color:#fff; font-size:12px;}
+.header .btn_insta .under{display:block; height:36px}
+/* 원본 그대로 100x100 투명 상자를 쓰다 보니 네이버 상자가 인스타 아이콘 위를 덮어, 인스타를 눌러도 네이버로 갔다.
+   상자는 클릭을 통과시키고 아이콘(.under)만 클릭을 받게 한다 (링크 동작은 그대로 a 가 처리). */
+.header .btn_naver,.header .btn_insta{pointer-events:none;}
+.header .btn_naver .under,.header .btn_insta .under{pointer-events:auto;}
+
+@media only screen and (max-width:1480px) {
+    .header .btn_naver {right:calc(6% + 80px);}
+    .header .btn_insta {right:calc(6% + 130px);}
+    [data-social='on'] .header .hd_lnb {padding-left:0; padding-right:80px;}
+}
+@media only screen and (max-width:1280px) {
+    .header .btn_naver {right:calc(9% + 80px);}
+    .header .btn_insta {right:calc(9% + 130px);}
+    [data-social='on'] .header .hd_lnb {padding-left:0; padding-right:140px;}
+}
+@media only screen and (max-width:999px) {
+    /* 모바일: 예약·YBS 는 숨고 메뉴(right:20px) 왼쪽에 [인스타][네이버] — 네이버는 피스테라 값 그대로 */
+    .header .btn_naver {right:5%;top:-17%;}
+    .header .btn_insta {right:calc(5% + 46px);top:2px;}
+}
+@media only screen and (max-width:480px) {
+    .header .btn_naver {right:10%;}
+    .header .btn_insta {right:calc(10% + 46px);}
+}
+
 
 
 .aside {position:relative; z-index:1112;position:fixed;right:-480px;top:0;height:100%; max-height:100%; min-width:320px;width:86%; max-width:480px;overflow-y:auto;background:var(--color-primary);transition-timing-function:ease-in-out;display:flex;align-items: center; justify-content: center;-webkit-transition:right .6s cubic-bezier(.77,0,.175,1);-moz-transition:right .6s cubic-bezier(.77,0,.175,1);transition:right .6s cubic-bezier(.77,0,.175,1)}
@@ -391,6 +436,8 @@ visual
 .main_about .cont .fl .stxt span{font-size:14px; color:rgb(from var(--color-secondary) r g b / 0.65); position:absolute ;left:0; top:0; letter-spacing:0;opacity:0;-webkit-transition: opacity 0.5s ease-in-out, transform 0.65s ease-in-out;-moz-transition: opacity 0.5s ease-in-out, transform 0.65s ease-in-out;-o-transition: opacity 0.5s ease-in-out, transform 0.65s ease-in-out;transition: opacity 0.5s ease-in-out, transform 0.65s ease-in-out;  -webkit-transform: translateX(30px); -moz-transform: translateX(30px);-ms-transform: translateX(30px); -o-transform:  translateX(30px);transform: translateX(30px);}
 .main_about .cont .fl .stxt:after{position:absolute ;left:0; bottom:-1px; border-bottom:1px solid rgb(from var(--color-secondary) r g b / 0.65); display:block; content:""; width:700px;}
 .main_about .cont .fl .stxt br{display:none}
+/* 소개문구는 단어 중간에서 끊지 않는다(모바일 「환영합니/다」). 띄어쓰기 없는 긴 문자열만 넘칠 때 끊는다 */
+.main_about .cont .fl .stxt p{word-break:keep-all; overflow-wrap:anywhere;}
 .main_about .cont .fl .stxt p{line-height:1.7em; color:var(--color-secondary); font-size:14px; opacity:0;-webkit-transition: opacity 0.5s ease-in-out, transform 0.65s ease-in-out;-moz-transition: opacity 0.5s ease-in-out, transform 0.65s ease-in-out;-o-transition: opacity 0.5s ease-in-out, transform 0.65s ease-in-out;transition: opacity 0.5s ease-in-out, transform 0.65s ease-in-out;  -webkit-transform: translateX(30px); -moz-transform: translateX(30px);-ms-transform: translateX(30px); -o-transform:  translateX(30px);transform: translateX(30px);}
 
 .main_about .cont .fl .stxt.is-inview span{transition-delay: 0.4s; opacity:1;-webkit-transform: translateX(0); -moz-transform: translateX(0);-ms-transform: translateX(0); -o-transform:  translateX(0);transform: translateX(0);}
@@ -511,7 +558,7 @@ visual
 .main_room{padding:150px 0 150px 0;}
 .main_room .tits{text-align:center;}
 .main_room .tits h3{font-family:'Montserrat'; color:var(--color-secondary); font-weight:500; line-height:1.1em; font-size:45px;animation-delay:0.2s;}
-.main_room .tits p{font-size:35px; font-weight:400 ;color:var(--color-primary);font-family: var(--font-en-main); line-height:1.1em; text-indent:15px; margin-top:-19px;animation-delay:0.3s;}
+.main_room .tits p{font-size:35px; font-weight:400 ;color:#ffa81a;font-family: var(--font-en-main); line-height:1.1em; text-indent:15px; margin-top:-19px;animation-delay:0.3s;}
 
 .main_room .cont{max-width:1056px; margin:0 auto; margin-top:40px;padding:0 80px; position:Relative;animation-delay:0.4s;}
 .main_room .cont .room{width:calc(100% + 34px); margin-left:-17px; overflow:hidden; box-sizing:border-box ; padding:0 17px;}
@@ -545,8 +592,10 @@ visual
 .main_room .cont.room-static .room .swiper-container{overflow:hidden;}
 .main_room .cont .room.is-static .swiper-wrapper{display:flex; flex-wrap:wrap; justify-content:center; gap:34px; transform:none !important;}
 .main_room .cont .room.is-static .swiper-slide{width:calc(50% - 17px); max-width:511px; flex:0 0 auto; height:auto;}
-.main_room .cont .room.is-static .c01 .img,
-.main_room .cont .room.is-static .c01:nth-child(even) .img{height:auto; aspect-ratio:1 / 1;}
+.main_room .cont .room.is-static:not(.is-single) .c01 .img,
+.main_room .cont .room.is-static:not(.is-single) .c01:nth-child(even) .img{height:auto; aspect-ratio:1 / 1;}
+/* 객실 1개: 가로 꽉 찬 카드 1장, 이미지 높이는 기본 .c01 .img 높이(500/460/420/380/320) 그대로 */
+.main_room .cont .room.is-static.is-single .swiper-slide{width:100%; max-width:none;}
 
 @media only screen and (max-width:1480px) {
 
@@ -685,6 +734,9 @@ visual
 .main_stay {padding:200px 0 160px 0}
 .main_stay .tits{text-align:center;}
 .main_stay .tits h3{font-size:80px; color:var(--color-secondary);font-family: var(--font-en-main); letter-spacing:0; line-height:1.3em;}
+/* 숙소 영문명(16~40자) 1줄 맞춤 — 글자 크기는 아래 브레이크포인트 값이 상한이고, 넘치면 index-mapper.fitStayNameEn 이 줄인다.
+   좌우 여백은 글자가 화면 끝에 붙지 않게 둔다. */
+.main_stay .tits h3{padding:0 20px; box-sizing:border-box;}
 .main_stay .tits p{margin-top:15px;font-size:16px; font-weight:500; color:var(--color-secondary); line-height:1.2em;font-family: var(--font-ko-main);}
 
 .main_stay .cont{ max-width:1250px; padding:0 20px; margin:0 auto; margin-top:105px;box-sizing:border-box;}
@@ -830,7 +882,8 @@ visual
     .main_stay .cont .fr li:nth-child(3) div:before{width:48px;height:24px; top:-10px; }
 }
 @media only screen and (max-width:480px) {
-    .main_stay .tits h3{font-size:40px;}
+    /* 모바일은 30px 고정(요청). 영문명이 길면 2줄 — 이 폭에서는 자동 줄임(fitStayNameEn)을 하지 않는다 */
+    .main_stay .tits h3{font-size:30px;}
     .main_stay .cont .fr{margin-top:0;}
     .main_stay .cont .fr ul{width:360px; height:250px; margin:0 auto;}
     .main_stay .cont .fr li div{width:240px; height:150px; padding:15px 10px 10px 10px}
@@ -1203,7 +1256,7 @@ visual
 }
 
 .special-wrap .vimg{max-width:1096px;box-sizing:border-box; margin:0 auto;margin-top:130px; position:relative; z-index:2; padding:120px 20px; border-top:1px solid rgb(from var(--color-secondary) r g b / 0.65); animation-delay:0.3s;}
-.special-wrap .vimg:before{width:30px;height:40px; left:50%;margin-left:-15px; top:-20px; background:rgb(from var(--color-primary) r g b / 0.3); display:block; content:"";position:Absolute;}
+/* .special-wrap .vimg 위 30×40 색 네모(:before)는 배경색과 어긋나 보여 없앴다 (2026-11-19 요청). 세로선(:after)은 둔다 */
 .special-wrap .vimg:after{width:0;height:40px; left:50%;margin-left:-1px; top:-20px; border-left:1px solid rgb(from var(--color-secondary) r g b / 0.65); display:block; content:"";position:Absolute;}
 
 .special-wrap .vimg .cont:after{display:block; content:"";clear:both;}
@@ -1617,7 +1670,7 @@ visual
 }
 
 .about-wrap .vimg{max-width:1096px; box-sizing:border-box; margin:0 auto;padding:120px 20px;margin-top:100px;position:relative; border-top:1px solid rgb(from var(--color-secondary) r g b / 0.65);}
-.about-wrap .vimg:before{width:30px;height:40px; left:50%;margin-left:-15px; top:-20px; background:rgb(from var(--color-primary) r g b / 0.3); display:block; content:"";position:Absolute;}
+/* .about-wrap .vimg 위 30×40 색 네모(:before)는 배경색과 어긋나 보여 없앴다 (2026-11-19 요청). 세로선(:after)은 둔다 */
 .about-wrap .vimg:after{width:0;height:40px; left:50%;margin-left:-1px; top:-20px; border-left:1px solid rgb(from var(--color-secondary) r g b / 0.65); display:block; content:"";position:Absolute;}
 
 .about-wrap .vimg h4{font-family: var(--font-en-main);  font-size:40px; color:var(--color-secondary); line-height:1.2em; text-align:center;animation-delay:0.2s;}
@@ -1931,15 +1984,16 @@ v-scrollbar
 .pre-wrap .info{ max-width:1096px; padding:0 20px; margin:0 auto; box-sizing:border-box;}
 
 .pre-wrap .vimg{max-width:1096px; box-sizing:border-box; margin:0 auto;padding:50px 20px 120px;/*margin-top:100px;*/position:relative; border-top:1px solid rgb(from var(--color-secondary) r g b / 0.65);}
-.pre-wrap .vimg:before{width:30px;height:40px; left:50%;margin-left:-15px; top:-20px; background:rgb(from var(--color-primary) r g b / 0.3); display:block; content:"";position:Absolute;}
+/* .pre-wrap .vimg 위 30×40 색 네모(:before)는 배경색과 어긋나 보여 없앴다 (2026-11-19 요청). 세로선(:after)은 둔다 */
 .pre-wrap .vimg:after{width:0;height:40px; left:50%;margin-left:-1px; top:-20px; border-left:1px solid rgb(from var(--color-secondary) r g b / 0.65); display:block; content:"";position:Absolute;}
 
-.pre-wrap .vimg .img {margin-top: 85px;height: 600px;background-size: cover !important;animation-delay: 0.6s;}
+.pre-wrap .vimg .img {margin-top: 85px;animation-delay: 0.6s;}
+.pre-wrap .vimg .img img {display:block;width:100%;height:auto;}
 
 @media only screen and (max-width:1250px) {
     .pre-wrap .vimg{margin-top:80px;}
     .pre-wrap .vimg .stit{margin-top:25px;font-size:14px;}
-    .pre-wrap .vimg .img{margin-top:60px; height:500px;}
+    .pre-wrap .vimg .img{margin-top:60px;}
 }
 @media only screen and (max-width:1100px) {
 
@@ -1948,17 +2002,16 @@ v-scrollbar
 
     .pre-wrap .vimg:after{height:30px; top:-15px;}
     .pre-wrap .vimg .stit{margin-top:20px;font-size:13px;}
-    .pre-wrap .vimg .img{margin-top:40px; height:400px;}
+    .pre-wrap .vimg .img{margin-top:40px;}
 }
 @media only screen and (max-width:680px) {
     .pre-wrap .vimg{margin-top:60px;}
     .pre-wrap .vimg .stit{margin-top:15px;font-size:12px;}
-    .pre-wrap .vimg .img{margin-top:25px; height:300px;}
+    .pre-wrap .vimg .img{margin-top:25px;}
 
 }
 @media only screen and (max-width:480px) {
     .pre-wrap .vimg .stit{margin-top:10px;font-size:11px;}
-    .pre-wrap .vimg .img{ height:200px;}
 }
 
 
@@ -2162,5 +2215,36 @@ v-scrollbar
 @media (max-width: 1024px) {
   .room_floorplan {
     padding: 50px 20px;
+  }
+}
+
+/* ── 푸터 농어촌민박사업자 이미지 (템플릿 확장) ─────────────────────
+   customFields.footer.ruralStayMark 가 있을 때만 매퍼가 노출한다(마크업 기본 숨김).
+   PC: 세로선 오른쪽 정보 칸 맨 위(전화번호 위), 정보 텍스트와 같은 왼쪽 정렬.
+       로고는 .ft_box 높이 기준 세로 가운데라 원래 자리(세로선 왼쪽)에 그대로 있다.
+   999px 이하: 로고 아래 · 전화번호 위 가운데.
+   세로형(마크 + 신고번호 박스)이라 폭을 고정(PC 180px / 모바일 160px)하고 높이는 비율에 맡긴다.
+   신고번호가 읽히도록 모바일에서도 160px 아래로 줄이지 않는다. 단 여러 장(최대 3장)은 한 줄에 두고, 칸이 모자라면 매퍼가 장마다 max-width 를 나눠 함께 줄인다. */
+.ft_rural_stay_mark_wrap {
+  display: flex;
+  justify-content: flex-start;
+  padding-bottom: 24px;
+}
+.ft_rural_stay_mark {
+  display: block;
+  width: 180px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+@media only screen and (max-width: 680px) {
+  .ft_rural_stay_mark {
+    width: 160px;
+  }
+}
+@media only screen and (max-width: 999px) {
+  .ft_rural_stay_mark_wrap {
+    justify-content: center;
+    padding-bottom: 20px;
   }
 }
